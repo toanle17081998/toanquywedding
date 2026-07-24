@@ -37,30 +37,36 @@
     </script>
 </head>
 
-<body class="bg-cream font-body text-text-dark">
+<body class="bg-cream font-body text-text-dark overflow-x-hidden">
 
     <!-- ===== LOADING OVERLAY ===== -->
     <div id="loading-screen"
-        class="fixed inset-0 bg-cream z-[9999] flex flex-col items-center justify-center transition-opacity duration-700">
-        <div class="text-center">
-            <div class="mb-4">
-                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" class="mx-auto animate-heart-beat">
-                    <path
-                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
-                        stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                        fill="#FDF8F3" />
-                </svg>
+        class="loading-screen fixed inset-0 z-[9999] flex flex-col items-center justify-center transition-opacity duration-700">
+        <div class="text-center relative">
+            <!-- Decorative circles -->
+            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-40 h-40 border border-gold/20 rounded-full animate-rotate-slow"></div>
+            <div class="absolute -bottom-10 left-1/2 -translate-x-1/2 w-60 h-60 border border-rose/10 rounded-full animate-rotate-slow" style="animation-direction: reverse; animation-duration: 25s;"></div>
+
+            <!-- Heart Icon -->
+            <svg class="loading-heart mx-auto mb-6" width="100" height="100" viewBox="0 0 24 24" fill="none">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                    stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="rgba(201, 169, 110, 0.1)" />
+            </svg>
+
+            <p class="font-script text-4xl text-gold mb-3 animate-pulse-soft">Toàn & Quý</p>
+            <p class="text-sm text-gold/60 tracking-[0.4em] uppercase font-light mb-6">Wedding Invitation</p>
+
+            <div class="loading-dots">
+                <span></span><span></span><span></span>
             </div>
-            <p class="font-script text-3xl text-gold mt-2">Toàn & Quý</p>
-            <p class="text-sm text-text-muted mt-1 tracking-[0.3em] uppercase font-light">Wedding Invitation</p>
         </div>
     </div>
 
     <!-- ===== MUSIC TOGGLE ===== -->
     <button id="music-toggle"
-        class="fixed top-4 right-4 z-50 w-12 h-12 rounded-full bg-white/80 backdrop-blur-md shadow-lg flex items-center justify-center cursor-pointer hover:bg-white transition-all duration-300 hover:scale-110 group"
+        class="music-toggle fixed top-4 right-4 z-50 flex items-center justify-center cursor-pointer group"
         title="Bật/Tắt nhạc">
-        <i class="fas fa-volume-mute text-gold text-lg group-hover:text-gold-dark transition-colors"></i>
+        <i class="fas fa-music text-gold text-lg group-hover:animate-spin"></i>
     </button>
     <audio id="bg-music" loop>
         <source src="assets/music.mp3" type="audio/mpeg">
@@ -68,305 +74,408 @@
 
     <!-- ===== NAVBAR ===== -->
     <nav id="navbar"
-        class="fixed top-4 left-4 right-4 z-40 bg-white/70 backdrop-blur-md rounded-full px-6 py-3 shadow-md transition-all duration-500 translate-y-[-120%]">
+        class="navbar fixed top-4 left-4 right-4 z-40 px-6 py-3 transition-all duration-500 translate-y-[-120%]">
         <div class="max-w-6xl mx-auto flex items-center justify-between">
-            <span class="font-script text-xl text-gold">T&Q</span>
+            <a href="#home" class="font-script text-2xl text-gold glow-text-gold hover:scale-110 transition-transform">T&Q</a>
             <div class="hidden md:flex items-center gap-8">
-                <a href="#home"
-                    class="text-sm text-text-dark hover:text-gold transition-colors duration-200 tracking-wide">Trang
-                    chủ</a>
-                <a href="#story"
-                    class="text-sm text-text-dark hover:text-gold transition-colors duration-200 tracking-wide">Câu
-                    chuyện</a>
-                <a href="#event"
-                    class="text-sm text-text-dark hover:text-gold transition-colors duration-200 tracking-wide">Sự
-                    kiện</a>
-                <a href="#gallery"
-                    class="text-sm text-text-dark hover:text-gold transition-colors duration-200 tracking-wide">Gallery</a>
-                <a href="#rsvp"
-                    class="text-sm text-text-dark hover:text-gold transition-colors duration-200 tracking-wide">RSVP</a>
-                <a href="#qrcode"
-                    class="text-sm text-text-dark hover:text-gold transition-colors duration-200 tracking-wide">Mừng cưới</a>
+                <a href="#home" class="nav-link text-sm text-text-dark hover:text-gold tracking-wide">Trang chủ</a>
+                <a href="#story" class="nav-link text-sm text-text-dark hover:text-gold tracking-wide">Câu chuyện</a>
+                <a href="#event" class="nav-link text-sm text-text-dark hover:text-gold tracking-wide">Sự kiện</a>
+                <a href="#gallery" class="nav-link text-sm text-text-dark hover:text-gold tracking-wide">Gallery</a>
+                <a href="#rsvp" class="nav-link text-sm text-text-dark hover:text-gold tracking-wide">RSVP</a>
+                <a href="#qrcode" class="nav-link text-sm text-text-dark hover:text-gold tracking-wide">Mừng cưới</a>
             </div>
-            <button id="mobile-menu-btn" class="md:hidden text-text-dark cursor-pointer">
+            <button id="mobile-menu-btn" class="md:hidden text-text-dark cursor-pointer p-2">
                 <i class="fas fa-bars text-lg"></i>
             </button>
         </div>
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="md:hidden hidden mt-3 pb-2 border-t border-rose/30">
-            <div class="flex flex-col gap-3 pt-3">
-                <a href="#home" class="text-sm text-text-dark hover:text-gold transition-colors">Trang chủ</a>
-                <a href="#story" class="text-sm text-text-dark hover:text-gold transition-colors">Câu chuyện</a>
-                <a href="#event" class="text-sm text-text-dark hover:text-gold transition-colors">Sự kiện</a>
-                <a href="#gallery" class="text-sm text-text-dark hover:text-gold transition-colors">Gallery</a>
-                <a href="#rsvp" class="text-sm text-text-dark hover:text-gold transition-colors">RSVP</a>
-                <a href="#qrcode" class="text-sm text-text-dark hover:text-gold transition-colors">Mừng cưới</a>
-            </div>
+        <div id="mobile-menu" class="mobile-menu hidden md:hidden">
+            <a href="#home" class="text-sm text-white hover:text-gold">Trang chủ</a>
+            <a href="#story" class="text-sm text-white hover:text-gold">Câu chuyện</a>
+            <a href="#event" class="text-sm text-white hover:text-gold">Sự kiện</a>
+            <a href="#gallery" class="text-sm text-white hover:text-gold">Gallery</a>
+            <a href="#rsvp" class="text-sm text-white hover:text-gold">RSVP</a>
+            <a href="#qrcode" class="text-sm text-white hover:text-gold">Mừng cưới</a>
         </div>
     </nav>
 
     <!-- ===== HERO SECTION ===== -->
     <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <!-- Background -->
-        <div class="absolute inset-0">
-            <img src="assets/images/hero-bg.jpg" alt="Wedding Background" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-b from-[#2C1810]/60 via-[#4A2C2A]/40 to-[#1A0F0A]/70"></div>
+        <!-- Animated Background -->
+        <div class="absolute inset-0 hero-bg-animated"></div>
+
+        <!-- Spotlight Effects -->
+        <div class="spotlight" style="top: 10%; left: 20%;"></div>
+        <div class="spotlight" style="top: 60%; right: 15%; animation-delay: 2s;"></div>
+        <div class="spotlight" style="top: 30%; right: 30%; width: 400px; height: 400px; animation-delay: 1s;"></div>
+
+        <!-- Floating Particles -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="particle particle-heart animate-float-slow" style="left: 10%; animation-duration: 15s; animation-delay: 0s;"></div>
+            <div class="particle particle-heart animate-float-slow" style="left: 25%; animation-duration: 18s; animation-delay: 3s;"></div>
+            <div class="particle particle-heart animate-float-slow" style="left: 40%; animation-duration: 12s; animation-delay: 1s;"></div>
+            <div class="particle particle-heart animate-float-slow" style="left: 55%; animation-duration: 20s; animation-delay: 5s;"></div>
+            <div class="particle particle-heart animate-float-slow" style="left: 70%; animation-duration: 16s; animation-delay: 2s;"></div>
+            <div class="particle particle-heart animate-float-slow" style="left: 85%; animation-duration: 14s; animation-delay: 4s;"></div>
+            <div class="particle particle-sparkle animate-float" style="left: 15%; animation-duration: 10s;"></div>
+            <div class="particle particle-sparkle animate-float" style="left: 35%; animation-duration: 8s; animation-delay: 2s;"></div>
+            <div class="particle particle-sparkle animate-float" style="left: 60%; animation-duration: 12s; animation-delay: 1s;"></div>
+            <div class="particle particle-sparkle animate-float" style="left: 80%; animation-duration: 9s; animation-delay: 3s;"></div>
         </div>
-        <!-- Floating Floral Elements -->
-        <div class="absolute top-10 left-10 opacity-40 animate-float-slow">
+
+        <!-- Decorative SVGs -->
+        <div class="absolute top-16 left-8 opacity-50 animate-float-slow">
+            <svg width="140" height="140" viewBox="0 0 100 100" fill="none">
+                <path d="M50 5 C65 25 85 35 85 55 C85 75 60 80 50 95 C40 80 15 75 15 55 C15 35 35 25 50 5Z"
+                    fill="none" stroke="#C9A96E" stroke-width="1" opacity="0.6" />
+                <circle cx="50" cy="55" r="12" fill="#E8B4B8" opacity="0.5" />
+                <path d="M50 10 C55 20 70 22 70 35 C70 48 55 50 50 65 C45 50 30 48 30 35 C30 22 45 20 50 10Z"
+                    fill="#C9A96E" opacity="0.3" />
+            </svg>
+        </div>
+        <div class="absolute bottom-24 right-12 opacity-50 animate-float-slow" style="animation-delay: 2s;">
             <svg width="120" height="120" viewBox="0 0 100 100" fill="none">
-                <path d="M50 10 C60 30 80 35 80 50 C80 65 60 70 50 90 C40 70 20 65 20 50 C20 35 40 30 50 10Z"
-                    fill="#C9A96E" opacity="0.6" />
-                <circle cx="50" cy="50" r="8" fill="#E8B4B8" />
+                <path d="M20 50 C30 25 70 25 80 50 C70 75 30 75 20 50Z" fill="#E8B4B8" opacity="0.5" />
+                <path d="M50 15 C70 22 78 52 50 85 C22 52 30 22 50 15Z" fill="#C9A96E" opacity="0.4" />
             </svg>
         </div>
-        <div class="absolute bottom-20 right-10 opacity-40 animate-float-slow" style="animation-delay: 1s">
-            <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
-                <path d="M30 50 C35 30 65 30 70 50 C65 70 35 70 30 50Z" fill="#E8B4B8" opacity="0.6" />
-                <path d="M50 20 C70 25 75 55 50 80 C25 55 30 25 50 20Z" fill="#C9A96E" opacity="0.4" />
+        <div class="absolute top-1/3 right-1/4 opacity-40 animate-float" style="animation-delay: 1s;">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C14 6 19 7.5 21 7C19 11 16 15 12 17C8 15 5 11 3 7C5 7.5 10 6 12 2Z" fill="#E8B4B8" opacity="0.7" />
+                <path d="M2 12C6 10 8 5 7 3C11 5 16 8 18 12C16 16 11 19 7 21C8 19 6 14 2 12Z" fill="#C9A96E" opacity="0.6" />
+                <path d="M22 12C18 10 16 5 17 3C13 5 8 8 6 12C8 16 13 19 17 21C16 19 18 14 22 12Z" fill="#C9A96E" opacity="0.6" />
             </svg>
         </div>
-        <div class="absolute top-1/4 right-1/4 opacity-30 animate-float" style="animation-delay: 0.5s">
-            <svg width="60" height="60" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2C13.5 5 17 6 19 5C17 8 15 12 12 14C9 12 7 8 5 5C7 6 10.5 5 12 2Z" fill="#E8B4B8"
-                    opacity="0.7" />
-                <path d="M2 12C5 10.5 6 7 5 5C8 7 12 9 14 12C12 15 8 17 5 19C6 17 5 13.5 2 12Z" fill="#C9A96E"
-                    opacity="0.5" />
-                <path d="M22 12C19 10.5 18 7 19 5C16 7 12 9 10 12C12 15 16 17 19 19C18 17 19 13.5 22 12Z" fill="#C9A96E"
-                    opacity="0.5" />
-            </svg>
-        </div>
+
         <!-- Content -->
-        <div class="relative z-10 text-center text-white px-4">
-            <p class="text-sm md:text-base tracking-[0.5em] uppercase text-gold-light mb-4 animate-fade-in-up opacity-0"
-                style="animation-delay: 0.3s">Save the Date</p>
-            <div class="w-20 h-[1px] bg-gold mx-auto mb-6 animate-fade-in-up opacity-0" style="animation-delay: 0.5s">
-            </div>
-            <h1 class="font-script text-6xl md:text-8xl lg:text-9xl font-bold bg-gradient-to-r from-gold-light via-white to-gold-light bg-[length:200%_auto] animate-shimmer mb-2 animate-fade-in-up opacity-0"
-                style="animation-delay: 0.7s">Toàn</h1>
-            <div class="flex items-center justify-center gap-4 my-3 animate-fade-in-up opacity-0"
+        <div class="relative z-10 text-center text-white px-4 py-20">
+            <p class="text-sm md:text-base tracking-[0.6em] uppercase text-gold-light mb-6 animate-fade-in-up opacity-0"
+                style="animation-delay: 0.3s">✦ Save the Date ✦</p>
+
+            <div class="w-32 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-8 animate-fade-in-up opacity-0"
+                style="animation-delay: 0.5s"></div>
+
+            <h1 class="font-script text-7xl md:text-9xl lg:text-[12rem] font-bold mb-4 animate-fade-in-up opacity-0"
+                style="animation-delay: 0.7s">
+                <span class="animate-shimmer inline-block">Toàn</span>
+            </h1>
+
+            <div class="flex items-center justify-center gap-6 my-6 animate-fade-in-up opacity-0"
                 style="animation-delay: 0.9s">
-                <div class="w-16 h-[1px] bg-gold"></div>
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="#C9A96E">
-                    <path
-                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg>
-                <div class="w-16 h-[1px] bg-gold"></div>
+                <div class="w-24 h-[2px] bg-gradient-to-r from-transparent to-gold"></div>
+                <div class="relative">
+                    <svg class="animate-heart-beat" width="36" height="36" viewBox="0 0 24 24" fill="#C9A96E">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                    <!-- Sparkles around heart -->
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 animate-sparkle">✦</div>
+                    <div class="absolute -bottom-2 left-0 animate-sparkle animate-sparkle-delay-1">✦</div>
+                    <div class="absolute -bottom-2 right-0 animate-sparkle animate-sparkle-delay-2">✦</div>
+                </div>
+                <div class="w-24 h-[2px] bg-gradient-to-l from-transparent to-gold"></div>
             </div>
-            <h1 class="font-script text-6xl md:text-8xl lg:text-9xl font-bold bg-gradient-to-r from-gold-light via-white to-gold-light bg-[length:200%_auto] animate-shimmer mb-6 animate-fade-in-up opacity-0"
-                style="animation-delay: 1.1s">& Quý</h1>
-            <p class="text-lg md:text-xl text-gold-light/90 tracking-[0.3em] font-light animate-fade-in-up opacity-0"
-                style="animation-delay: 1.3s">12 . 09 . 2026</p>
-            <div class="mt-10 animate-fade-in-up opacity-0" style="animation-delay: 1.6s">
+
+            <h1 class="font-script text-7xl md:text-9xl lg:text-[12rem] font-bold mb-8 animate-fade-in-up opacity-0"
+                style="animation-delay: 1.1s">
+                <span class="animate-shimmer inline-block">& Quý</span>
+            </h1>
+
+            <div class="w-32 h-[2px] bg-gradient-to-r from-transparent via-rose to-transparent mx-auto mb-8 animate-fade-in-up opacity-0"
+                style="animation-delay: 1.3s"></div>
+
+            <p class="text-2xl md:text-4xl text-gold-light/90 tracking-[0.4em] font-light animate-fade-in-up opacity-0"
+                style="animation-delay: 1.5s">
+                12 . 09 . 2026
+            </p>
+
+            <div class="mt-14 animate-fade-in-up opacity-0" style="animation-delay: 1.8s">
                 <a href="#rsvp"
-                    class="inline-block px-10 py-4 border-2 border-gold text-gold hover:bg-gold hover:text-white transition-all duration-300 text-sm tracking-[0.3em] uppercase cursor-pointer">
+                    class="inline-block px-14 py-5 bg-gradient-to-r from-gold via-gold-light to-gold text-[#1A0F0A] font-bold hover:shadow-2xl hover:shadow-gold/50 transition-all duration-500 text-sm tracking-[0.3em] uppercase cursor-pointer rounded-full hover:scale-105 animate-neon-pulse">
+                    <i class="fas fa-heart mr-2"></i>
                     Xác nhận tham dự
                 </a>
             </div>
-            <!-- Scroll indicator -->
-            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <div class="flex flex-col items-center gap-2">
+                <span class="text-gold/60 text-xs tracking-widest uppercase">Cuộn xuống</span>
                 <svg width="24" height="40" viewBox="0 0 24 40" fill="none">
                     <rect x="1" y="1" width="22" height="38" rx="11" stroke="#C9A96E" stroke-width="2" />
-                    <circle cx="12" cy="12" r="3" fill="#C9A96E" class="animate-scroll-dot" />
+                    <circle cx="12" cy="12" r="4" fill="#C9A96E" class="animate-pulse" />
                 </svg>
             </div>
         </div>
     </section>
 
     <!-- ===== COUPLE INTRO ===== -->
-    <section class="py-20 md:py-28 bg-cream relative overflow-hidden">
-        <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-[#1A0F0A]/10 to-transparent"></div>
-        <div class="max-w-5xl mx-auto px-4 text-center">
-            <p class="text-text-muted tracking-[0.4em] uppercase text-xs mb-3">We're getting married</p>
-            <h2 class="font-script text-4xl md:text-6xl text-gold mb-4 reveal">Toàn & Quý</h2>
-            <div class="w-24 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-10"></div>
-            <p class="text-text-muted text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-light">
+    <section class="py-24 md:py-32 bg-cream relative overflow-hidden">
+        <!-- Background decorations -->
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#1A0F0A]/5 to-transparent"></div>
+        <div class="absolute -top-20 -right-20 w-80 h-80 bg-rose/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-gold/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-5xl mx-auto px-4 text-center relative z-10">
+            <p class="text-text-muted tracking-[0.5em] uppercase text-xs mb-4 reveal">We're getting married</p>
+
+            <div class="flex items-center justify-center gap-4 mb-6 reveal">
+                <div class="w-16 h-[2px] bg-gradient-to-r from-transparent to-gold"></div>
+                <h2 class="font-script text-5xl md:text-7xl text-gold animate-shimmer">Toàn & Quý</h2>
+                <div class="w-16 h-[2px] bg-gradient-to-l from-transparent to-gold"></div>
+            </div>
+
+            <div class="w-32 h-[2px] bg-gradient-to-r from-transparent via-rose to-transparent mx-auto mb-12 reveal"></div>
+
+            <p class="text-text-muted text-lg md:text-2xl leading-relaxed max-w-2xl mx-auto font-light reveal">
                 "Trăm năm trong cõi người ta,<br>
-                <span class="italic text-gold-dark">Cùng nhau đi hết những tháng ngày</span><br>
+                <span class="italic text-rose-dark font-medium">Cùng nhau đi hết những tháng ngày</span><br>
                 Yêu nhau dài dặc mười năm hương lửa,<br>
-                <span class="italic text-gold-dark">Sống bên nhau đến kiếp tái sinh"</span>
+                <span class="italic text-rose-dark font-medium">Sống bên nhau đến kiếp tái sinh</span>"
             </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-8 mt-12">
-                <div class="text-center">
-                    <div
-                        class="w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden mx-auto mb-4 border-4 border-gold/40 shadow-xl">
-                        <img src="assets/images/groom.jpg" alt="Toàn" class="w-full h-full object-cover">
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-8 md:gap-16 mt-16">
+                <!-- Groom -->
+                <div class="text-center reveal-left">
+                    <div class="couple-photo relative w-36 h-36 sm:w-48 sm:h-48 mx-auto mb-6 p-1">
+                        <div class="w-full h-full rounded-full overflow-hidden shadow-2xl border-4 border-white/90">
+                            <img src="assets/images/groom.jpg" alt="Lê Văn Toàn" class="w-full h-full object-cover object-top hover:scale-110 transition-transform duration-700">
+                        </div>
                     </div>
-                    <h3 class="font-display text-xl sm:text-2xl text-text-dark">Lê Văn Toàn</h3>
-                    <p class="text-text-muted text-sm mt-1">Chú rể</p>
-                </div>
-                <div class="hidden sm:block text-gold/40 text-5xl">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="#C9A96E" opacity="0.5">
-                        <path
-                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                    </svg>
-                </div>
-                <div class="text-center">
-                    <div
-                        class="w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden mx-auto mb-4 border-4 border-rose/40 shadow-xl">
-                        <img src="assets/images/bride.jpg" alt="Quý" class="w-full h-full object-cover">
+                    <h3 class="font-display text-2xl sm:text-3xl text-text-dark mb-1">Lê Văn Toàn</h3>
+                    <p class="text-text-muted text-sm tracking-wider uppercase">Chú rể</p>
+                    <div class="mt-3 flex justify-center gap-2">
+                        <span class="inline-block w-2 h-2 bg-gold rounded-full animate-pulse"></span>
+                        <span class="inline-block w-2 h-2 bg-rose rounded-full animate-pulse" style="animation-delay: 0.2s;"></span>
+                        <span class="inline-block w-2 h-2 bg-gold rounded-full animate-pulse" style="animation-delay: 0.4s;"></span>
                     </div>
-                    <h3 class="font-display text-xl sm:text-2xl text-text-dark">Nguyễn Thị Thanh Quý</h3>
-                    <p class="text-text-muted text-sm mt-1">Cô dâu</p>
+                </div>
+
+                <!-- Heart connector -->
+                <div class="hidden sm:flex items-center justify-center reveal-scale my-4 sm:my-0">
+                    <div class="relative">
+                        <svg class="animate-heart-beat w-16 h-16 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                        <!-- Sparkles -->
+                        <span class="absolute -top-6 left-1/2 -translate-x-1/2 text-gold text-sm animate-sparkle">✦</span>
+                        <span class="absolute -bottom-4 left-0 text-rose text-xs animate-sparkle animate-sparkle-delay-2">✦</span>
+                        <span class="absolute -bottom-4 right-0 text-gold text-xs animate-sparkle animate-sparkle-delay-4">✦</span>
+                    </div>
+                </div>
+
+                <!-- Bride -->
+                <div class="text-center reveal-right">
+                    <div class="couple-photo relative w-36 h-36 sm:w-48 sm:h-48 mx-auto mb-6 p-1">
+                        <div class="w-full h-full rounded-full overflow-hidden shadow-2xl border-4 border-white/90">
+                            <img src="assets/images/bride.jpg" alt="Nguyễn Thị Thanh Quý" class="w-full h-full object-cover object-top hover:scale-110 transition-transform duration-700">
+                        </div>
+                    </div>
+                    <h3 class="font-display text-2xl sm:text-3xl text-text-dark mb-1">Nguyễn Thị Thanh Quý</h3>
+                    <p class="text-text-muted text-sm tracking-wider uppercase">Cô dâu</p>
+                    <div class="mt-3 flex justify-center gap-2">
+                        <span class="inline-block w-2 h-2 bg-rose rounded-full animate-pulse"></span>
+                        <span class="inline-block w-2 h-2 bg-gold rounded-full animate-pulse" style="animation-delay: 0.2s;"></span>
+                        <span class="inline-block w-2 h-2 bg-rose rounded-full animate-pulse" style="animation-delay: 0.4s;"></span>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ===== COUNTDOWN ===== -->
-    <section
-        class="py-16 bg-gradient-to-r from-[#4A2C2A] via-[#3D2420] to-[#4A2C2A] text-white relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10">
+    <section class="py-20 relative overflow-hidden">
+        <!-- Animated background -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#4A2C2A] via-[#3D2420] to-[#4A2C2A]"></div>
+
+        <!-- Animated pattern overlay -->
+        <div class="absolute inset-0 opacity-15">
             <svg width="100%" height="100%">
-                <pattern id="countdown-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
-                    <path d="M30 5 C35 15 45 18 45 30 C45 42 35 45 30 55 C25 45 15 42 15 30 C15 18 25 15 30 5Z"
-                        fill="none" stroke="#C9A96E" stroke-width="0.5" />
+                <pattern id="countdown-pattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+                    <path d="M40 10 C50 25 65 30 65 45 C65 60 50 65 40 80 C30 65 15 60 15 45 C15 30 30 25 40 10Z"
+                        fill="none" stroke="#C9A96E" stroke-width="1" />
                 </pattern>
                 <rect width="100%" height="100%" fill="url(#countdown-pattern)" />
             </svg>
         </div>
+
+        <!-- Glow effects -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold/10 rounded-full blur-3xl"></div>
+
         <div class="max-w-5xl mx-auto px-4 relative z-10">
-            <div class="text-center mb-10">
-                <p class="text-gold-light tracking-[0.4em] uppercase text-xs mb-2">Đếm ngược</p>
-                <h2 class="font-script text-3xl md:text-5xl text-gold-light">Ngày trọng đại</h2>
+            <div class="text-center mb-14 reveal">
+                <p class="text-gold-light tracking-[0.5em] uppercase text-xs mb-3">Đếm ngược</p>
+                <h2 class="font-script text-4xl md:text-6xl text-gold-light mb-4">Ngày trọng đại</h2>
+                <div class="w-32 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto"></div>
             </div>
-            <div class="flex justify-center gap-2 sm:gap-4 md:gap-8" id="countdown">
-                <div class="text-center">
-                    <div
-                        class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center mb-2 shadow-xl animate-glow-pulse">
-                        <span class="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-gold-light"
-                            id="days">00</span>
+
+            <div class="flex justify-center gap-4 md:gap-8 reveal" id="countdown">
+                <!-- Days -->
+                <div class="text-center group">
+                    <div class="countdown-box w-20 h-24 sm:w-28 sm:h-32 md:w-36 md:h-40 flex items-center justify-center mb-3 relative animate-glow-pulse">
+                        <span class="countdown-number text-3xl sm:text-4xl md:text-5xl font-bold" id="days">00</span>
+                        <!-- Shimmer effect -->
+                        <div class="absolute inset-0 overflow-hidden rounded-2xl pointer-events-none">
+                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                        </div>
                     </div>
-                    <span class="text-xs tracking-[0.2em] uppercase text-white/60">Ngày</span>
+                    <span class="text-xs sm:text-sm tracking-[0.2em] uppercase text-white/60">Ngày</span>
                 </div>
-                <div class="flex flex-col justify-center text-gold-light/40 text-xl sm:text-2xl font-light">:</div>
-                <div class="text-center">
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center mb-2 shadow-xl animate-glow-pulse"
-                        style="animation-delay:0.3s">
-                        <span class="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-gold-light"
-                            id="hours">00</span>
+
+                <div class="flex flex-col justify-center text-gold/40 text-2xl sm:text-3xl font-light -mt-8">:</div>
+
+                <!-- Hours -->
+                <div class="text-center group">
+                    <div class="countdown-box w-20 h-24 sm:w-28 sm:h-32 md:w-36 md:h-40 flex items-center justify-center mb-3 relative animate-glow-pulse" style="animation-delay: 0.3s;">
+                        <span class="countdown-number text-3xl sm:text-4xl md:text-5xl font-bold" id="hours">00</span>
+                        <div class="absolute inset-0 overflow-hidden rounded-2xl pointer-events-none">
+                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                        </div>
                     </div>
-                    <span class="text-xs tracking-[0.2em] uppercase text-white/60">Giờ</span>
+                    <span class="text-xs sm:text-sm tracking-[0.2em] uppercase text-white/60">Giờ</span>
                 </div>
-                <div class="flex flex-col justify-center text-gold-light/40 text-xl sm:text-2xl font-light">:</div>
-                <div class="text-center">
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center mb-2 shadow-xl animate-glow-pulse"
-                        style="animation-delay:0.6s">
-                        <span class="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-gold-light"
-                            id="minutes">00</span>
+
+                <div class="flex flex-col justify-center text-gold/40 text-2xl sm:text-3xl font-light -mt-8">:</div>
+
+                <!-- Minutes -->
+                <div class="text-center group">
+                    <div class="countdown-box w-20 h-24 sm:w-28 sm:h-32 md:w-36 md:h-40 flex items-center justify-center mb-3 relative animate-glow-pulse" style="animation-delay: 0.6s;">
+                        <span class="countdown-number text-3xl sm:text-4xl md:text-5xl font-bold" id="minutes">00</span>
+                        <div class="absolute inset-0 overflow-hidden rounded-2xl pointer-events-none">
+                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                        </div>
                     </div>
-                    <span class="text-xs tracking-[0.2em] uppercase text-white/60">Phút</span>
+                    <span class="text-xs sm:text-sm tracking-[0.2em] uppercase text-white/60">Phút</span>
                 </div>
-                <div class="flex flex-col justify-center text-gold-light/40 text-xl sm:text-2xl font-light">:</div>
-                <div class="text-center">
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center mb-2 shadow-xl animate-glow-pulse"
-                        style="animation-delay:0.9s">
-                        <span class="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-gold-light"
-                            id="seconds">00</span>
+
+                <div class="flex flex-col justify-center text-gold/40 text-2xl sm:text-3xl font-light -mt-8">:</div>
+
+                <!-- Seconds -->
+                <div class="text-center group">
+                    <div class="countdown-box w-20 h-24 sm:w-28 sm:h-32 md:w-36 md:h-40 flex items-center justify-center mb-3 relative animate-glow-pulse" style="animation-delay: 0.9s;">
+                        <span class="countdown-number text-3xl sm:text-4xl md:text-5xl font-bold" id="seconds">00</span>
+                        <div class="absolute inset-0 overflow-hidden rounded-2xl pointer-events-none">
+                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                        </div>
                     </div>
-                    <span class="text-xs tracking-[0.2em] uppercase text-white/60">Giây</span>
+                    <span class="text-xs sm:text-sm tracking-[0.2em] uppercase text-white/60">Giây</span>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ===== OUR STORY ===== -->
-    <section id="story" class="py-20 md:py-28 bg-cream relative">
-        <div class="max-w-5xl mx-auto px-4">
-            <div class="text-center mb-16">
-                <p class="text-text-muted tracking-[0.4em] uppercase text-xs mb-3">Our Love Story</p>
-                <h2 class="font-script text-4xl md:text-6xl text-gold mb-4 reveal">Câu Chuyện Tình</h2>
-                <div class="w-24 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto"></div>
+    <section id="story" class="py-24 md:py-32 bg-cream relative overflow-hidden">
+        <!-- Background decorations -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-20 left-10 opacity-20 animate-float">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="#C9A96E">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
             </div>
+            <div class="absolute bottom-40 right-20 opacity-20 animate-float-slow" style="animation-delay: 1s;">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="#E8B4B8">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-20">
+                <p class="text-text-muted tracking-[0.5em] uppercase text-xs mb-4 reveal">Our Love Story</p>
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <div class="w-20 h-[2px] bg-gradient-to-r from-transparent to-gold reveal"></div>
+                    <h2 class="font-script text-5xl md:text-7xl text-gold reveal animate-shimmer">Câu Chuyện Tình</h2>
+                    <div class="w-20 h-[2px] bg-gradient-to-l from-transparent to-gold reveal"></div>
+                </div>
+                <div class="w-32 h-[2px] bg-gradient-to-r from-transparent via-rose to-transparent mx-auto reveal"></div>
+            </div>
+
             <div class="relative">
                 <!-- Timeline center line -->
-                <div
-                    class="hidden md:block absolute left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-gold/40 via-gold to-gold/40 -translate-x-1/2">
-                </div>
+                <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-gold via-rose to-gold -translate-x-1/2 rounded-full"></div>
+
                 <!-- Timeline item 1 -->
-                <div class="md:flex items-center mb-16 md:mb-20">
-                    <div class="md:w-1/2 md:pr-16 md:text-right text-center mb-6 md:mb-0">
-                        <span
-                            class="inline-block px-4 py-1 bg-rose/10 text-rose-dark text-xs tracking-widest uppercase rounded-full mb-3">2018</span>
-                        <h3 class="font-display text-xl sm:text-2xl text-text-dark mb-3">Gặp gỡ</h3>
-                        <p class="text-text-muted text-sm sm:text-base leading-relaxed">Một buổi chiều thu Hà Nội, cơn
-                            mưa rào bất chợt ập đến. Chúng tôi chạy vào cùng một quán cà phê nhỏ, và đó là khoảnh khắc
-                            mọi thứ bắt đầu thay đổi.</p>
+                <div class="md:flex items-center mb-20 md:mb-28 relative">
+                    <div class="md:w-1/2 md:pr-16 md:text-right text-center mb-8 md:mb-0 reveal-left">
+                        <span class="inline-block px-5 py-2 bg-rose/15 text-rose-dark text-xs tracking-widest uppercase rounded-full mb-4">2018</span>
+                        <h3 class="font-display text-2xl sm:text-3xl text-text-dark mb-4">Gặp gỡ</h3>
+                        <p class="text-text-muted text-base sm:text-lg leading-relaxed">Một buổi chiều thu Hà Nội, cơn mưa rào bất chợt ập đến. Chúng tôi chạy vào cùng một quán cà phê nhỏ, và đó là khoảnh khắc mọi thứ bắt đầu thay đổi.</p>
                     </div>
-                    <div
-                        class="hidden md:flex w-12 h-12 rounded-full bg-gold items-center justify-center z-10 shadow-lg mx-auto">
-                        <i class="fas fa-heart text-white text-sm"></i>
+
+                    <!-- Center dot -->
+                    <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-gradient-to-br from-gold to-gold-light items-center justify-center shadow-lg z-10 animate-pulse-scale">
+                        <i class="fas fa-heart text-white text-lg"></i>
                     </div>
-                    <div class="md:w-1/2 md:pl-16">
-                        <div class="w-full h-48 md:h-56 rounded-2xl overflow-hidden shadow-xl">
+
+                    <div class="md:w-1/2 md:pl-16 reveal-right">
+                        <div class="w-full h-56 sm:h-72 rounded-3xl overflow-hidden shadow-2xl group cursor-pointer">
                             <img src="assets/images/story-1.jpg" alt="Gặp gỡ"
-                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 group-hover:rotate-2">
                         </div>
                     </div>
                 </div>
+
                 <!-- Timeline item 2 -->
-                <div class="md:flex items-center mb-16 md:mb-20">
-                    <div class="md:w-1/2 md:pr-16 order-1 md:order-1">
-                        <div class="w-full h-48 md:h-56 rounded-2xl overflow-hidden shadow-xl">
+                <div class="flex flex-col md:flex-row items-center mb-20 md:mb-28 relative">
+                    <div class="md:w-1/2 md:pr-16 order-2 md:order-1 reveal-left">
+                        <div class="w-full h-56 sm:h-72 rounded-3xl overflow-hidden shadow-2xl group cursor-pointer">
                             <img src="assets/images/story-2.jpg" alt="Yêu nhau"
-                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 group-hover:-rotate-2">
                         </div>
                     </div>
-                    <div
-                        class="hidden md:flex w-12 h-12 rounded-full bg-rose items-center justify-center z-10 shadow-lg mx-auto order-2">
-                        <i class="fas fa-star text-white text-sm"></i>
+
+                    <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-gradient-to-br from-rose to-rose-light items-center justify-center shadow-lg z-10 animate-pulse-scale" style="animation-delay: 0.5s;">
+                        <i class="fas fa-star text-white text-lg"></i>
                     </div>
-                    <div class="md:w-1/2 md:pl-16 md:text-left text-center order-3 md:order-3 mb-6 md:mb-0">
-                        <span
-                            class="inline-block px-4 py-1 bg-rose/10 text-rose-dark text-xs tracking-widest uppercase rounded-full mb-3">2019</span>
-                        <h3 class="font-display text-xl sm:text-2xl text-text-dark mb-3">Yêu nhau</h3>
-                        <p class="text-text-muted text-sm sm:text-base leading-relaxed">Sau ba tháng tìm hiểu, anh tỏ
-                            tình bên hồ Gươm trong đêm pháo hoa. Câu trả lời của em là nụ cười và những giọt nước mắt
-                            hạnh phúc.</p>
+
+                    <div class="md:w-1/2 md:pl-16 md:text-left text-center order-1 md:order-2 mb-8 md:mb-0 reveal-right">
+                        <span class="inline-block px-5 py-2 bg-rose/15 text-rose-dark text-xs tracking-widest uppercase rounded-full mb-4">2019</span>
+                        <h3 class="font-display text-2xl sm:text-3xl text-text-dark mb-4">Yêu nhau</h3>
+                        <p class="text-text-muted text-base sm:text-lg leading-relaxed">Sau ba tháng tìm hiểu, anh tỏ tình bên hồ Gươm trong đêm pháo hoa. Câu trả lời của em là nụ cười và những giọt nước mắt hạnh phúc.</p>
                     </div>
                 </div>
+
                 <!-- Timeline item 3 -->
-                <div class="md:flex items-center mb-16 md:mb-20">
-                    <div class="md:w-1/2 md:pr-16 md:text-right text-center mb-6 md:mb-0">
-                        <span
-                            class="inline-block px-4 py-1 bg-rose/10 text-rose-dark text-xs tracking-widest uppercase rounded-full mb-3">2024</span>
-                        <h3 class="font-display text-xl sm:text-2xl text-text-dark mb-3">Đính hôn</h3>
-                        <p class="text-text-muted text-sm sm:text-base leading-relaxed">Một bữa tối lãng mạn dưới ánh
-                            nến, chiếc nhẫn kim cương lấp lánh. Anh quỳ xuống và hỏi: "Em sẽ là vợ anh chứ?"</p>
+                <div class="flex flex-col md:flex-row items-center mb-20 md:mb-28 relative">
+                    <div class="md:w-1/2 md:pr-16 md:text-right text-center mb-8 md:mb-0 reveal-left">
+                        <span class="inline-block px-5 py-2 bg-gold/15 text-gold text-xs tracking-widest uppercase rounded-full mb-4">2024</span>
+                        <h3 class="font-display text-2xl sm:text-3xl text-text-dark mb-4">Đính hôn</h3>
+                        <p class="text-text-muted text-base sm:text-lg leading-relaxed">Một bữa tối lãng mạn dưới ánh nến, chiếc nhẫn kim cương lấp lánh. Anh quỳ xuống và hỏi: "Em sẽ là vợ anh chứ?"</p>
                     </div>
-                    <div
-                        class="hidden md:flex w-12 h-12 rounded-full bg-gold items-center justify-center z-10 shadow-lg mx-auto">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
-                            <path
-                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+
+                    <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-gradient-to-br from-gold to-gold-light items-center justify-center shadow-lg z-10 animate-pulse-scale" style="animation-delay: 1s;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                         </svg>
                     </div>
-                    <div class="md:w-1/2 md:pl-16">
-                        <div class="w-full h-48 md:h-56 rounded-2xl overflow-hidden shadow-xl">
+
+                    <div class="md:w-1/2 md:pl-16 reveal-right">
+                        <div class="w-full h-56 sm:h-72 rounded-3xl overflow-hidden shadow-2xl group cursor-pointer">
                             <img src="assets/images/story-3.jpg" alt="Đính hôn"
-                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 group-hover:rotate-2">
                         </div>
                     </div>
                 </div>
+
                 <!-- Timeline item 4 - Final -->
-                <div class="md:flex items-center">
-                    <div class="md:w-1/2 md:pr-16 order-1 md:order-1">
-                        <div class="w-full h-48 md:h-56 rounded-2xl overflow-hidden shadow-xl">
+                <div class="flex flex-col md:flex-row items-center relative">
+                    <div class="md:w-1/2 md:pr-16 order-2 md:order-1 reveal-left">
+                        <div class="w-full h-56 sm:h-72 rounded-3xl overflow-hidden shadow-2xl group cursor-pointer">
                             <img src="assets/images/story-4.jpg" alt="Kết hôn"
-                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 group-hover:-rotate-2">
                         </div>
                     </div>
-                    <div
-                        class="hidden md:flex w-12 h-12 rounded-full bg-gold items-center justify-center z-10 shadow-lg mx-auto order-2">
-                        <i class="fas fa-ring text-white text-sm"></i>
+
+                    <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-gradient-to-br from-gold via-rose to-gold items-center justify-center shadow-xl z-10 animate-heart-beat">
+                        <i class="fas fa-ring text-white text-xl"></i>
                     </div>
-                    <div class="md:w-1/2 md:pl-16 md:text-left text-center order-3 md:order-3 mb-6 md:mb-0">
-                        <span
-                            class="inline-block px-4 py-1 bg-gold/10 text-gold text-xs tracking-widest uppercase rounded-full mb-3">12.09.2026</span>
-                        <h3 class="font-display text-xl sm:text-2xl text-text-dark mb-3">Kết hôn</h3>
-                        <p class="text-text-muted text-sm sm:text-base leading-relaxed">Ngày chúng tôi chính thức trở
-                            thành một. Đó là khởi đầu của hành trình mới, một hành trình đầy yêu thương và hạnh phúc.
-                        </p>
+
+                    <div class="md:w-1/2 md:pl-16 md:text-left text-center order-1 md:order-2 mb-8 md:mb-0 reveal-right">
+                        <span class="inline-block px-5 py-2 bg-gradient-to-r from-gold/20 to-rose/20 text-gold text-xs tracking-widest uppercase rounded-full mb-4">12.09.2026</span>
+                        <h3 class="font-display text-2xl sm:text-3xl text-text-dark mb-4">Kết hôn</h3>
+                        <p class="text-text-muted text-base sm:text-lg leading-relaxed">Ngày chúng tôi chính thức trở thành một. Đó là khởi đầu của hành trình mới, một hành trình đầy yêu thương và hạnh phúc.</p>
                     </div>
                 </div>
             </div>
@@ -374,231 +483,355 @@
     </section>
 
     <!-- ===== EVENT DETAILS ===== -->
-    <section id="event"
-        class="py-20 md:py-28 bg-gradient-to-b from-[#4A2C2A] to-[#2C1810] text-white relative overflow-hidden">
+    <section id="event" class="py-24 md:py-32 relative overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#4A2C2A] to-[#2C1810]"></div>
+
+        <!-- Background decorations -->
         <div class="absolute inset-0">
-            <img src="assets/images/event-bg.jpg" alt="" class="w-full h-full object-cover opacity-20">
+            <img src="assets/images/event-bg.jpg" alt="" class="w-full h-full object-cover opacity-10">
         </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#1A0F0A]/50"></div>
+
+        <!-- Glow effects -->
+        <div class="dark-section-decoration"></div>
+
         <div class="max-w-6xl mx-auto px-4 relative z-10">
-            <div class="text-center mb-16">
-                <p class="text-gold-light tracking-[0.4em] uppercase text-xs mb-3">Wedding Events</p>
-                <h2 class="font-script text-4xl md:text-6xl text-gold-light mb-4 reveal">Thông Tin Sự Kiện</h2>
-                <div class="w-24 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto"></div>
+            <div class="text-center mb-20">
+                <p class="text-gold-light tracking-[0.5em] uppercase text-xs mb-4 reveal">Wedding Events</p>
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <div class="w-16 h-[2px] bg-gradient-to-r from-transparent to-gold reveal"></div>
+                    <h2 class="font-script text-5xl md:text-7xl text-gold-light reveal animate-shimmer">Thông Tin Sự Kiện</h2>
+                    <div class="w-16 h-[2px] bg-gradient-to-l from-transparent to-gold reveal"></div>
+                </div>
+                <div class="w-32 h-[2px] bg-gradient-to-r from-transparent via-rose to-transparent mx-auto reveal"></div>
             </div>
-            <div class="grid md:grid-cols-2 gap-8">
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
                 <!-- Nhà trai -->
-                <div
-                    class="bg-white/10 backdrop-blur-md rounded-3xl p-8 md:p-10 border border-white/20 hover:border-gold/50 transition-all duration-500 hover:shadow-2xl hover:shadow-gold/10 cursor-pointer card-hover">
-                    <div
-                        class="w-16 h-16 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center mb-6 shadow-lg">
-                        <i class="fas fa-home text-white text-xl"></i>
+                <div class="event-card p-8 md:p-10 reveal-left group h-full flex flex-col justify-between">
+                    <div>
+                        <div class="event-card-icon mb-6">
+                            <i class="fas fa-home text-white text-2xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl text-gold-light mb-2">Lễ Thành Hôn</h3>
+                        <p class="text-gold/60 text-sm tracking-wider uppercase mb-6">Nhà trai</p>
+                        <div class="space-y-4 text-white/80">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-calendar-day text-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gold/60 uppercase tracking-wider mb-1">Ngày</p>
+                                    <p class="text-white">Thứ Bảy, 12 tháng 09, 2026</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-clock text-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gold/60 uppercase tracking-wider mb-1">Giờ</p>
+                                    <p class="text-white">10:00 (Giờ địa phương)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gold/60 uppercase tracking-wider mb-1">Địa điểm</p>
+                                    <p class="text-white">Forevermark Lê Đức Thọ</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h3 class="font-display text-2xl text-gold-light mb-2">Lễ Vu Quy</h3>
-                    <p class="text-gold-light/70 text-sm tracking-wider uppercase mb-4">Nhà trai</p>
-                    <div class="space-y-3 text-white/80">
-                        <div class="flex items-start gap-3">
-                            <i class="fas fa-calendar-day text-gold mt-1"></i>
-                            <span>Thứ Bảy, 12 tháng 09, 2026</span>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i class="fas fa-clock text-gold mt-1"></i>
-                            <span>10:00 (Giờ địa phương)</span>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i class="fas fa-map-marker-alt text-gold mt-1"></i>
-                            <span>Forevermark Lê Đức Thọ</span>
-                        </div>
+                    <!-- Hover sparkles -->
+                    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-gold text-sm">✦</span>
                     </div>
                 </div>
+
                 <!-- Nhà gái -->
-                <div
-                    class="bg-white/10 backdrop-blur-md rounded-3xl p-8 md:p-10 border border-white/20 hover:border-rose/50 transition-all duration-500 hover:shadow-2xl hover:shadow-rose/10 cursor-pointer card-hover">
-                    <div
-                        class="w-16 h-16 rounded-full bg-gradient-to-br from-rose to-rose-dark flex items-center justify-center mb-6 shadow-lg">
-                        <i class="fas fa-heart text-white text-xl"></i>
+                <div class="event-card p-8 md:p-10 reveal-right group h-full flex flex-col justify-between">
+                    <div>
+                        <div class="event-card-icon event-card-icon-rose mb-6">
+                            <i class="fas fa-heart text-white text-2xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl text-rose-light mb-2">Lễ Vu Quy</h3>
+                        <p class="text-rose/60 text-sm tracking-wider uppercase mb-6">Nhà gái</p>
+                        <div class="space-y-4 text-white/80">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-rose/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-calendar-day text-rose"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-rose/60 uppercase tracking-wider mb-1">Ngày</p>
+                                    <p class="text-white">Thứ Bảy, 12 tháng 09, 2026</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-rose/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-clock text-rose"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-rose/60 uppercase tracking-wider mb-1">Giờ</p>
+                                    <p class="text-white">10:00 (Giờ địa phương)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-rose/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-rose"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-rose/60 uppercase tracking-wider mb-1">Địa điểm</p>
+                                    <p class="text-white">Forevermark Lê Đức Thọ</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h3 class="font-display text-2xl text-rose-light mb-2">Lễ Thành Hôn</h3>
-                    <p class="text-rose-light/70 text-sm tracking-wider uppercase mb-4">Nhà gái</p>
-                    <div class="space-y-3 text-white/80">
-                        <div class="flex items-start gap-3">
-                            <i class="fas fa-calendar-day text-rose mt-1"></i>
-                            <span>Thứ Bảy, 12 tháng 09, 2026</span>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i class="fas fa-clock text-rose mt-1"></i>
-                            <span>10:00 (Giờ địa phương)</span>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i class="fas fa-map-marker-alt text-rose mt-1"></i>
-                            <span>Forevermark Lê Đức Thọ</span>
-                        </div>
+                    <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-rose text-sm">✦</span>
                     </div>
                 </div>
             </div>
+
             <!-- Tiệc cưới -->
-            <div
-                class="mt-8 bg-white/10 backdrop-blur-md rounded-3xl p-8 md:p-10 border border-white/20 hover:border-gold/50 transition-all duration-500 card-hover">
-                <div class="flex flex-col md:flex-row items-center gap-6 md:gap-10">
-                    <div
-                        class="w-20 h-20 rounded-full bg-gradient-to-br from-gold via-gold-light to-rose flex items-center justify-center shadow-lg flex-shrink-0">
-                        <i class="fas fa-glass-cheers text-white text-2xl"></i>
+            <div class="event-card p-8 md:p-12 reveal-scale">
+                <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                    <div class="relative">
+                        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-gold via-gold-light to-rose flex items-center justify-center shadow-xl animate-pulse-scale">
+                            <i class="fas fa-glass-cheers text-white text-3xl"></i>
+                        </div>
+                        <!-- Animated ring -->
+                        <div class="absolute inset-0 rounded-full border-2 border-dashed border-gold/30 animate-rotate-slow"></div>
                     </div>
+
                     <div class="flex-1 text-center md:text-left">
-                        <h3 class="font-display text-2xl text-gold-light mb-1">Tiệc Cưới</h3>
-                        <p class="text-gold-light/60 text-sm tracking-wider uppercase mb-4">Wedding Reception</p>
-                        <div class="grid sm:grid-cols-3 gap-4 text-white/80">
-                            <div class="flex items-center justify-center md:justify-start gap-2">
-                                <i class="fas fa-calendar-day text-gold text-sm"></i>
+                        <h3 class="font-display text-2xl sm:text-3xl text-gold-light mb-2">Tiệc Cưới</h3>
+                        <p class="text-gold/50 text-sm tracking-wider uppercase mb-6">Wedding Reception</p>
+
+                        <div class="grid sm:grid-cols-3 gap-6 text-white/80 mb-6">
+                            <div class="flex items-center justify-center md:justify-start gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center">
+                                    <i class="fas fa-calendar-day text-gold text-sm"></i>
+                                </div>
                                 <span>Thứ Bảy, 12/09/2026</span>
                             </div>
-                            <div class="flex items-center justify-center md:justify-start gap-2">
-                                <i class="fas fa-clock text-gold text-sm"></i>
+                            <div class="flex items-center justify-center md:justify-start gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center">
+                                    <i class="fas fa-clock text-gold text-sm"></i>
+                                </div>
                                 <span>10:00</span>
                             </div>
-                            <div class="flex items-center justify-center md:justify-start gap-2">
-                                <i class="fas fa-map-marker-alt text-gold text-sm"></i>
+                            <div class="flex items-center justify-center md:justify-start gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt text-gold text-sm"></i>
+                                </div>
                                 <span>Forevermark Lê Đức Thọ</span>
                             </div>
                         </div>
-                        <p class="text-white/60 text-sm mt-3">
-                            <i class="fas fa-map-pin text-rose mr-1"></i>
+
+                        <p class="text-white/50 text-sm">
+                            <i class="fas fa-map-pin text-rose mr-2"></i>
                             Tầng 3, 8 Lê Đức Thọ, Nam Từ Liêm, Hà Nội
                         </p>
                     </div>
+
                     <a href="https://www.google.com/maps/search/Forevermark+Lê+Đức+Thọ+Nam+Từ+Liêm+Hà+Nội"
                         target="_blank" rel="noopener"
-                        class="inline-flex items-center gap-2 px-6 py-3 bg-gold/20 border border-gold/50 rounded-full text-gold hover:bg-gold hover:text-white transition-all duration-300 cursor-pointer text-sm flex-shrink-0">
-                        <i class="fas fa-directions"></i>
+                        class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-gold/30 to-gold/10 border border-gold/50 rounded-full text-gold hover:from-gold hover:to-gold-light hover:text-[#1A0F0A] transition-all duration-500 cursor-pointer text-sm group hover:scale-105 hover:shadow-xl hover:shadow-gold/20">
+                        <i class="fas fa-directions group-hover:animate-bounce"></i>
                         <span>Chỉ đường</span>
                     </a>
                 </div>
             </div>
+        </div>
     </section>
 
     <!-- ===== QR CODE SECTION ===== -->
-    <section id="qrcode" class="py-20 md:py-28 bg-gradient-to-b from-[#1A0F0A] to-[#0A0605] text-white relative overflow-hidden">
+    <section id="qrcode" class="py-24 md:py-32 relative overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#1A0F0A] to-[#0A0605]"></div>
+
+        <!-- Glow decorations -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-rose/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
+
         <div class="max-w-5xl mx-auto px-4 relative z-10">
-            <div class="text-center mb-16">
-                <p class="text-gold-light tracking-[0.4em] uppercase text-xs mb-3">Gift</p>
-                <h2 class="font-script text-4xl md:text-6xl text-gold-light mb-4 reveal">Mừng Cưới</h2>
-                <div class="w-24 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto reveal"></div>
-                <p class="text-white/50 mt-4 text-sm font-light max-w-lg mx-auto">Cảm ơn bạn đã gửi tình cảm và lời chúc tốt đẹp nhất đến chúng tôi</p>
+            <div class="text-center mb-20">
+                <p class="text-gold-light tracking-[0.5em] uppercase text-xs mb-4 reveal">Gift</p>
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <div class="w-20 h-[2px] bg-gradient-to-r from-transparent to-gold reveal"></div>
+                    <h2 class="font-script text-5xl md:text-7xl text-gold-light reveal animate-shimmer">Mừng Cưới</h2>
+                    <div class="w-20 h-[2px] bg-gradient-to-l from-transparent to-gold reveal"></div>
+                </div>
+                <div class="w-32 h-[2px] bg-gradient-to-r from-transparent via-rose to-transparent mx-auto reveal"></div>
+                <p class="text-white/40 mt-6 text-base font-light max-w-lg mx-auto reveal">Cảm ơn bạn đã gửi tình cảm và lời chúc tốt đẹp nhất đến chúng tôi</p>
             </div>
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- QR Cô Dâu -->
-                <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 text-center border border-white/20 card-hover reveal">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-rose to-rose-dark flex items-center justify-center mx-auto mb-5 shadow-lg">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                    </div>
-                    <h3 class="font-display text-xl text-rose-light mb-1">Nguyễn Thị Thanh Quý</h3>
-                    <p class="text-gold text-sm mb-6">Cô dâu</p>
-                    <div class="bg-white rounded-2xl p-4 mb-5 inline-block shadow-lg card-hover">
-                        <img src="assets/images/qr-bride.png" alt="QR Cô Dâu" class="w-44 h-44 object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                        <div class="w-44 h-44 items-center justify-center text-gray-400 text-xs flex-col gap-2 hidden">
-                            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm8-2h7v7h-7V3zm2 2v3h3V5h-3zM3 16h7v7H3v-7zm2 2v3h3v-3H5zm13.5-3c0-1.5-1.2-2.7-2.7-2.7S13.1 14.5 13.1 16s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7zm0 0M16.2 16c0-1.5-1.2-2.7-2.7-2.7S10.8 14.5 10.8 16s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7z"/></svg>
-                            <span>QR Cô Dâu</span>
+                <div class="event-card p-8 text-center reveal-scale group h-full flex flex-col justify-between">
+                    <div>
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-rose to-rose-dark flex items-center justify-center mx-auto mb-6 shadow-lg animate-pulse-scale">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl text-rose-light mb-2">Nguyễn Thị Thanh Quý</h3>
+                        <p class="text-gold text-sm mb-6 tracking-wider uppercase">Cô dâu</p>
+                        <div class="bg-white rounded-3xl p-5 mb-6 mx-auto flex items-center justify-center shadow-xl group-hover:shadow-2xl transition-shadow duration-500 w-56 h-56">
+                            <img src="assets/images/qr-bride.png" alt="QR Cô Dâu" class="w-48 h-48 object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <div class="w-48 h-48 items-center justify-center text-gray-400 text-xs flex-col gap-3 hidden">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm8-2h7v7h-7V3zm2 2v3h3V5h-3zM3 16h7v7H3v-7zm2 2v3h3v-3H5zm13.5-3c0-1.5-1.2-2.7-2.7-2.7S13.1 14.5 13.1 16s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7zm0 0M16.2 16c0-1.5-1.2-2.7-2.7-2.7S10.8 14.5 10.8 16s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7z"/>
+                                </svg>
+                                <span>QR Cô Dâu</span>
+                            </div>
                         </div>
                     </div>
-                    <p class="text-white/60 text-xs mb-1">STK: <span class="text-white font-medium">--- --- ---</span></p>
-                    <p class="text-white/40 text-xs">Ngân hàng: VietinBank</p>
+                    <div>
+                        <p class="text-white/50 text-sm mb-1">STK: <span class="text-white font-medium">--- --- ---</span></p>
+                        <p class="text-white/30 text-sm">Ngân hàng: VietinBank</p>
+                    </div>
                 </div>
+
                 <!-- QR Địa Chỉ -->
-                <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 text-center border border-white/20 card-hover reveal">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center mx-auto mb-5 shadow-lg">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                    </div>
-                    <h3 class="font-display text-xl text-gold-light mb-1">Địa Chỉ Tiệc Cưới</h3>
-                    <p class="text-gold text-sm mb-6">Forevermark</p>
-                    <div class="bg-white rounded-2xl p-4 mb-5 inline-block shadow-lg card-hover">
-                        <img src="assets/images/qr-address.png" alt="QR Địa Chỉ" class="w-44 h-44 object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                        <div class="w-44 h-44 items-center justify-center text-gray-400 text-xs flex-col gap-2 hidden">
-                            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm8-2h7v7h-7V3zm2 2v3h3V5h-3zM3 16h7v7H3v-7zm2 2v3h3v-3H5zm13.5-3c0-1.5-1.2-2.7-2.7-2.7S13.1 14.5 13.1 16s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7zm0 0M16.2 16c0-1.5-1.2-2.7-2.7-2.7S10.8 14.5 10.8 16s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7z"/></svg>
-                            <span>QR Địa Chỉ</span>
+                <div class="event-card p-8 text-center reveal-scale group h-full flex flex-col justify-between" style="animation-delay: 0.2s;">
+                    <div>
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center mx-auto mb-6 shadow-lg animate-pulse-scale">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl text-gold-light mb-2">Địa Chỉ Tiệc Cưới</h3>
+                        <p class="text-gold text-sm mb-6 tracking-wider uppercase">Forevermark</p>
+                        <div class="bg-white rounded-3xl p-5 mb-6 mx-auto flex items-center justify-center shadow-xl group-hover:shadow-2xl transition-shadow duration-500 w-56 h-56">
+                            <img src="assets/images/qr-address.png" alt="QR Địa Chỉ" class="w-48 h-48 object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <div class="w-48 h-48 items-center justify-center text-gray-400 text-xs flex-col gap-3 hidden">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm8-2h7v7h-7V3zm2 2v3h3V5h-3zM3 16h7v7H3v-7zm2 2v3h3v-3H5zm13.5-3c0-1.5-1.2-2.7-2.7-2.7S13.1 14.5 13.1 16s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7zm0 0M16.2 16c0-1.5-1.2-2.7-2.7-2.7S10.8 14.5 10.8 16s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7z"/>
+                                </svg>
+                                <span>QR Địa Chỉ</span>
+                            </div>
                         </div>
                     </div>
-                    <p class="text-white/60 text-xs">Quét để mở Google Maps</p>
-                    <p class="text-white/40 text-xs mt-1">Tầng 3, 8 Lê Đức Thọ</p>
+                    <div>
+                        <p class="text-white/50 text-sm">Quét để mở Google Maps</p>
+                        <p class="text-white/30 text-sm mt-1">Tầng 3, 8 Lê Đức Thọ</p>
+                    </div>
                 </div>
+
                 <!-- QR Chú Rể -->
-                <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 text-center border border-white/20 card-hover reveal">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center mx-auto mb-5 shadow-lg">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
-                    </div>
-                    <h3 class="font-display text-xl text-gold-light mb-1">Lê Văn Toàn</h3>
-                    <p class="text-gold text-sm mb-6">Chú rể</p>
-                    <div class="bg-white rounded-2xl p-4 mb-5 inline-block shadow-lg card-hover">
-                        <img src="assets/images/qr-groom.png" alt="QR Chú Rể" class="w-44 h-44 object-contain" onerror="this.style.display='none';this.nextElementSibling.nextElementSibling.style.display='flex'">
-                        <div class="w-44 h-44 items-center justify-center text-gray-400 text-xs flex-col gap-2 hidden">
-                            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm8-2h7v7h-7V3zm2 2v3h3V5h-3zM3 16h7v7H3v-7zm2 2v3h3v-3H5zm13.5-3c0-1.5-1.2-2.7-2.7-2.7S13.1 14.5 13.1 16s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7zm0 0M16.2 16c0-1.5-1.2-2.7-2.7-2.7S10.8 14.5 10.8 16s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7z"/></svg>
-                            <span>QR Chú Rể</span>
+                <div class="event-card p-8 text-center reveal-scale group h-full flex flex-col justify-between" style="animation-delay: 0.4s;">
+                    <div>
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center mx-auto mb-6 shadow-lg animate-pulse-scale">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl text-gold-light mb-2">Lê Văn Toàn</h3>
+                        <p class="text-gold text-sm mb-6 tracking-wider uppercase">Chú rể</p>
+                        <div class="bg-white rounded-3xl p-5 mb-6 mx-auto flex items-center justify-center shadow-xl group-hover:shadow-2xl transition-shadow duration-500 w-56 h-56">
+                            <img src="assets/images/qr-groom.png" alt="QR Chú Rể" class="w-48 h-48 object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                            <div class="w-48 h-48 items-center justify-center text-gray-400 text-xs flex-col gap-3 hidden">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm8-2h7v7h-7V3zm2 2v3h3V5h-3zM3 16h7v7H3v-7zm2 2v3h3v-3H5zm13.5-3c0-1.5-1.2-2.7-2.7-2.7S13.1 14.5 13.1 16s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7zm0 0M16.2 16c0-1.5-1.2-2.7-2.7-2.7S10.8 14.5 10.8 16s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7z"/>
+                                </svg>
+                                <span>QR Chú Rể</span>
+                            </div>
                         </div>
                     </div>
-                    <p class="text-white/60 text-xs mb-1">STK: <span class="text-white font-medium">--- --- ---</span></p>
-                    <p class="text-white/40 text-xs">Ngân hàng: Vietcombank</p>
+                    <div>
+                        <p class="text-white/50 text-sm mb-1">STK: <span class="text-white font-medium">--- --- ---</span></p>
+                        <p class="text-white/30 text-sm">Ngân hàng: Vietcombank</p>
+                    </div>
                 </div>
             </div>
-            <p class="text-center text-white/30 text-xs mt-10 reveal">Mọi đóng góp của bạn là món quà vô giá cho ngày trọng đại của chúng tôi</p>
+
+            <p class="text-center text-white/25 text-sm mt-14 reveal">
+                <i class="fas fa-heart text-rose/50 mr-2"></i>
+                Mọi đóng góp của bạn là món quà vô giá cho ngày trọng đại của chúng tôi
+                <i class="fas fa-heart text-rose/50 ml-2"></i>
+            </p>
         </div>
     </section>
 
     <!-- ===== GALLERY ===== -->
-    <section id="gallery" class="py-20 md:py-28 bg-cream relative">
+    <section id="gallery" class="py-24 md:py-32 bg-cream relative overflow-hidden">
+        <!-- Background decorations -->
+        <div class="absolute top-10 right-10 opacity-10 animate-float">
+            <svg width="100" height="100" viewBox="0 0 24 24" fill="#C9A96E">
+                <path d="M12 2L13.09 8.26L19 9L14.14 12.74L15.64 19L12 15.77L8.36 19L9.86 12.74L5 9L10.91 8.26L12 2Z"/>
+            </svg>
+        </div>
+        <div class="absolute bottom-20 left-10 opacity-10 animate-float-slow">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="#E8B4B8">
+                <path d="M12 2L13.09 8.26L19 9L14.14 12.74L15.64 19L12 15.77L8.36 19L9.86 12.74L5 9L10.91 8.26L12 2Z"/>
+            </svg>
+        </div>
+
         <div class="max-w-6xl mx-auto px-4">
-            <div class="text-center mb-16">
-                <p class="text-text-muted tracking-[0.4em] uppercase text-xs mb-3 reveal">Our Moments</p>
-                <h2 class="font-script text-4xl md:text-6xl text-gold mb-4 reveal">Bộ Sưu Tập Ảnh</h2>
-                <div class="w-24 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto reveal">
+            <div class="text-center mb-20">
+                <p class="text-text-muted tracking-[0.5em] uppercase text-xs mb-4 reveal">Our Moments</p>
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <div class="w-16 h-[2px] bg-gradient-to-r from-transparent to-gold reveal"></div>
+                    <h2 class="font-script text-5xl md:text-7xl text-gold reveal animate-shimmer">Bộ Sưu Tập Ảnh</h2>
+                    <div class="w-16 h-[2px] bg-gradient-to-l from-transparent to-gold reveal"></div>
                 </div>
+                <div class="w-32 h-[2px] bg-gradient-to-r from-transparent via-rose to-transparent mx-auto reveal"></div>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-                <div
-                    class="col-span-2 md:col-span-1 md:row-span-2 rounded-2xl overflow-hidden shadow-xl group cursor-pointer reveal card-hover">
-                    <div class="relative w-full h-full min-h-[300px] md:min-h-[620px] overflow-hidden">
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                <!-- Large item -->
+                <div class="col-span-2 md:col-span-1 md:row-span-2 rounded-3xl overflow-hidden shadow-2xl gallery-item reveal">
+                    <div class="relative w-full h-full min-h-[350px] md:min-h-[650px]">
                         <img src="assets/images/hero-bg.jpg" alt="Gallery 1"
-                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                        <div
-                            class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                            <i class="fas fa-expand text-white text-2xl"></i>
+                            class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-expand text-white"></i>
                         </div>
                     </div>
                 </div>
-                <div class="rounded-2xl overflow-hidden shadow-xl group cursor-pointer">
-                    <div class="relative w-full h-48 md:h-[300px] overflow-hidden">
+
+                <!-- Regular items -->
+                <div class="rounded-3xl overflow-hidden shadow-2xl gallery-item reveal">
+                    <div class="relative w-full h-48 md:h-[310px]">
                         <img src="assets/images/gallery-1.jpg" alt="Gallery 2"
-                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                        <div
-                            class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                            <i class="fas fa-expand text-white text-2xl"></i>
+                            class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-expand text-white"></i>
                         </div>
                     </div>
                 </div>
-                <div class="rounded-2xl overflow-hidden shadow-xl group cursor-pointer">
-                    <div class="relative w-full h-48 md:h-[300px] overflow-hidden">
+
+                <div class="rounded-3xl overflow-hidden shadow-2xl gallery-item reveal">
+                    <div class="relative w-full h-48 md:h-[310px]">
                         <img src="assets/images/gallery-2.jpg" alt="Gallery 3"
-                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                        <div
-                            class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                            <i class="fas fa-expand text-white text-2xl"></i>
+                            class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-expand text-white"></i>
                         </div>
                     </div>
                 </div>
-                <div class="rounded-2xl overflow-hidden shadow-xl group cursor-pointer">
-                    <div class="relative w-full h-48 md:h-[300px] overflow-hidden">
+
+                <div class="rounded-3xl overflow-hidden shadow-2xl gallery-item reveal">
+                    <div class="relative w-full h-48 md:h-[310px]">
                         <img src="assets/images/gallery-3.jpg" alt="Gallery 4"
-                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                        <div
-                            class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                            <i class="fas fa-expand text-white text-2xl"></i>
+                            class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-expand text-white"></i>
                         </div>
                     </div>
                 </div>
-                <div class="rounded-2xl overflow-hidden shadow-xl group cursor-pointer">
-                    <div class="relative w-full h-48 md:h-[300px] overflow-hidden">
+
+                <div class="rounded-3xl overflow-hidden shadow-2xl gallery-item reveal">
+                    <div class="relative w-full h-48 md:h-[310px]">
                         <img src="assets/images/gallery-4.jpg" alt="Gallery 5"
-                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                        <div
-                            class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                            <i class="fas fa-expand text-white text-2xl"></i>
+                            class="w-full h-full object-cover">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-expand text-white"></i>
                         </div>
                     </div>
                 </div>
@@ -607,14 +840,25 @@
     </section>
 
     <!-- ===== ATTENDANCE MESSAGE ===== -->
-    <section class="py-16 bg-gradient-to-r from-rose/10 via-champagne/30 to-gold/10 relative">
-        <div class="max-w-3xl mx-auto px-4 text-center">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" class="mx-auto mb-6">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#C9A96E"
-                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <h3 class="font-script text-3xl text-gold mb-4">Lời Nhắn</h3>
-            <p class="text-text-muted text-lg leading-relaxed font-light">
+    <section class="py-20 relative overflow-hidden bg-gradient-to-r from-rose/10 via-champagne/20 to-gold/10">
+        <!-- Background decorations -->
+        <div class="absolute inset-0">
+            <div class="absolute top-1/2 left-1/4 w-64 h-64 bg-rose/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/2 right-1/4 w-64 h-64 bg-gold/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-3xl mx-auto px-4 text-center relative z-10">
+            <div class="w-20 h-20 mx-auto mb-8 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center shadow-xl animate-pulse-scale reveal">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#1A0F0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <h3 class="font-script text-4xl md:text-5xl text-gold mb-6 reveal animate-shimmer">Lời Nhắn</h3>
+
+            <div class="w-24 h-[2px] bg-gradient-to-r from-transparent via-rose to-transparent mx-auto mb-8 reveal"></div>
+
+            <p class="text-text-muted text-lg md:text-xl leading-relaxed font-light reveal">
                 Sự hiện diện của bạn là món quà quý giá nhất dành cho chúng tôi.<br>
                 Hãy để lại lời chúc phúc và sự hiện diện của bạn cho ngày trọng đại này nhé!
             </p>
@@ -622,145 +866,171 @@
     </section>
 
     <!-- ===== RSVP FORM ===== -->
-    <section id="rsvp"
-        class="py-20 md:py-28 bg-gradient-to-b from-[#2C1810] to-[#1A0F0A] text-white relative overflow-hidden">
+    <section id="rsvp" class="py-24 md:py-32 relative overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#2C1810] to-[#1A0F0A]"></div>
+
+        <!-- Animated pattern -->
         <div class="absolute inset-0 opacity-5">
             <svg width="100%" height="100%">
-                <pattern id="rsvp-pattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
-                    <circle cx="40" cy="40" r="1" fill="#C9A96E" />
+                <pattern id="rsvp-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+                    <circle cx="50" cy="50" r="1.5" fill="#C9A96E"/>
                 </pattern>
-                <rect width="100%" height="100%" fill="url(#rsvp-pattern)" />
+                <rect width="100%" height="100%" fill="url(#rsvp-pattern)"/>
             </svg>
         </div>
+
+        <!-- Glow effects -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gold/5 rounded-full blur-3xl"></div>
+
         <div class="max-w-3xl mx-auto px-4 relative z-10">
-            <div class="text-center mb-14">
-                <p class="text-gold-light tracking-[0.4em] uppercase text-xs mb-3">R.S.V.P</p>
-                <h2 class="font-script text-4xl md:text-6xl text-gold-light mb-4 reveal">Xác Nhận Tham Dự</h2>
-                <div class="w-24 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-6"></div>
-                <p class="text-white/60 font-light">Vui lòng xác nhận trước <span
-                        class="text-gold-light font-semibold">ngày 01 tháng 09 năm 2026</span></p>
+            <div class="text-center mb-16">
+                <p class="text-gold-light tracking-[0.5em] uppercase text-xs mb-4 reveal">R.S.V.P</p>
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <div class="w-16 h-[2px] bg-gradient-to-r from-transparent to-gold reveal"></div>
+                    <h2 class="font-script text-5xl md:text-7xl text-gold-light reveal animate-shimmer">Xác Nhận Tham Dự</h2>
+                    <div class="w-16 h-[2px] bg-gradient-to-l from-transparent to-gold reveal"></div>
+                </div>
+                <div class="w-32 h-[2px] bg-gradient-to-r from-transparent via-rose to-transparent mx-auto mb-6 reveal"></div>
+                <p class="text-white/50 font-light reveal">Vui lòng xác nhận trước <span class="text-gold-light font-semibold">ngày 01 tháng 09 năm 2026</span></p>
             </div>
-            <form id="rsvp-form"
-                class="bg-white/10 backdrop-blur-md rounded-3xl p-8 md:p-12 border border-white/20 space-y-6">
-                <div class="grid md:grid-cols-2 gap-6">
+
+            <form id="rsvp-form" class="rsvp-form p-8 md:p-14 reveal-scale">
+                <div class="rsvp-form-inner space-y-8">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Họ và tên -->
+                        <div class="form-input">
+                            <input type="text" name="fullName" required placeholder=" ">
+                            <label>Họ và tên *</label>
+                        </div>
+                        <!-- Số điện thoại -->
+                        <div class="form-input">
+                            <input type="tel" name="phone" placeholder=" ">
+                            <label>Số điện thoại</label>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-input">
+                        <input type="email" name="email" placeholder=" ">
+                        <label>Email</label>
+                    </div>
+
+                    <!-- Attendance -->
                     <div>
-                        <label class="block text-gold-light text-sm mb-2 tracking-wider">Họ và tên *</label>
-                        <input type="text" name="fullName" required placeholder="Nhập họ và tên của bạn"
-                            class="w-full px-5 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/40 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30 transition-all duration-300">
+                        <label class="block text-gold-light text-sm mb-4 tracking-wider">Bạn có tham dự không? *</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="radio-option">
+                                <input type="radio" name="attendance" value="Có, tôi sẽ đến" required>
+                                <div class="radio-visual">
+                                    <i class="fas fa-check-circle mr-2 text-gold"></i>
+                                    Có, tôi sẽ đến
+                                </div>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="attendance" value="Rất tiếc, không thể">
+                                <div class="radio-visual">
+                                    <i class="fas fa-times-circle mr-2 text-rose"></i>
+                                    Rất tiếc, không thể
+                                </div>
+                            </label>
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-gold-light text-sm mb-2 tracking-wider">Số điện thoại</label>
-                        <input type="tel" name="phone" placeholder="0xxx xxx xxx"
-                            class="w-full px-5 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/40 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30 transition-all duration-300">
+
+                    <!-- Số người đi cùng -->
+                    <div class="form-input">
+                        <select name="guests">
+                            <option value="1 người" class="bg-[#2C1810]">1 người</option>
+                            <option value="2 người" class="bg-[#2C1810]">2 người</option>
+                            <option value="3 người" class="bg-[#2C1810]">3 người</option>
+                            <option value="4 người" class="bg-[#2C1810]">4 người</option>
+                            <option value="5+ người" class="bg-[#2C1810]">5 người trở lên</option>
+                        </select>
                     </div>
-                </div>
-                <div>
-                    <label class="block text-gold-light text-sm mb-2 tracking-wider">Email</label>
-                    <input type="email" name="email" placeholder="email@example.com"
-                        class="w-full px-5 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/40 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30 transition-all duration-300">
-                </div>
-                <div>
-                    <label class="block text-gold-light text-sm mb-2 tracking-wider">Bạn có tham dự không? *</label>
-                    <div class="grid grid-cols-2 gap-4">
-                        <label class="cursor-pointer">
-                            <input type="radio" name="attendance" value="Có, tôi sẽ đến" class="peer sr-only" required>
-                            <div
-                                class="px-6 py-4 bg-white/10 border border-white/20 rounded-xl text-center peer-checked:bg-gold peer-checked:border-gold peer-checked:text-white hover:border-gold/50 transition-all duration-300 cursor-pointer">
-                                <i class="fas fa-check-circle mr-2 text-gold-light"></i>Có, tôi sẽ đến
-                            </div>
-                        </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="attendance" value="Rất tiếc, không thể" class="peer sr-only">
-                            <div
-                                class="px-6 py-4 bg-white/10 border border-white/20 rounded-xl text-center peer-checked:bg-rose peer-checked:border-rose peer-checked:text-white hover:border-rose/50 transition-all duration-300 cursor-pointer">
-                                <i class="fas fa-times-circle mr-2 text-rose-light"></i>Rất tiếc, không thể
-                            </div>
-                        </label>
+
+                    <!-- Lời chúc -->
+                    <div class="form-input">
+                        <textarea name="message" rows="5" placeholder=" "></textarea>
+                        <label>Lời chúc cho cặp đôi</label>
                     </div>
-                </div>
-                <div>
-                    <label class="block text-gold-light text-sm mb-2 tracking-wider">Số người đi cùng</label>
-                    <select name="guests"
-                        class="w-full px-5 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30 transition-all duration-300 cursor-pointer">
-                        <option value="1 người" class="bg-[#2C1810]">1 người</option>
-                        <option value="2 người" class="bg-[#2C1810]">2 người</option>
-                        <option value="3 người" class="bg-[#2C1810]">3 người</option>
-                        <option value="4 người" class="bg-[#2C1810]">4 người</option>
-                        <option value="5+ người" class="bg-[#2C1810]">5 người trở lên</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-gold-light text-sm mb-2 tracking-wider">Lời chúc cho cặp đôi</label>
-                    <textarea name="message" rows="4" placeholder="Viết lời chúc cho Toàn & Quý..."
-                        class="w-full px-5 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/40 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30 transition-all duration-300 resize-none"></textarea>
-                </div>
-                <div class="text-center pt-2">
-                    <button type="submit" id="submit-btn"
-                        class="inline-flex items-center gap-3 px-12 py-4 bg-gradient-to-r from-gold to-gold-light text-[#2C1810] font-semibold rounded-full hover:shadow-2xl hover:shadow-gold/30 transition-all duration-300 hover:scale-105 cursor-pointer text-sm tracking-[0.2em] uppercase">
-                        <i class="fas fa-paper-plane"></i>
-                        <span>Gửi Xác Nhận</span>
-                    </button>
+
+                    <!-- Submit -->
+                    <div class="text-center pt-4">
+                        <button type="submit" id="submit-btn" class="submit-btn">
+                            <i class="fas fa-paper-plane mr-3"></i>
+                            <span>Gửi Xác Nhận</span>
+                        </button>
+                    </div>
                 </div>
             </form>
+
             <!-- Success message -->
-            <div id="rsvp-success" class="hidden text-center py-12">
-                <div class="w-20 h-20 rounded-full bg-gold/20 flex items-center justify-center mx-auto mb-6">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-                        <path d="M20 6L9 17l-5-5" stroke="#C9A96E" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" />
+            <div id="rsvp-success" class="hidden text-center py-16">
+                <div class="w-24 h-24 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center mx-auto mb-8 animate-pulse-scale shadow-xl">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                        <path d="M20 6L9 17l-5-5" stroke="#1A0F0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </div>
-                <h3 class="font-script text-3xl text-gold-light mb-3">Cảm Ơn Bạn!</h3>
-                <p class="text-white/60">Lời xác nhận của bạn đã được ghi nhận. Chúng tôi rất mong được gặp bạn trong
-                    ngày trọng đại!</p>
+                <h3 class="font-script text-4xl md:text-5xl text-gold-light mb-4 animate-shimmer">Cảm Ơn Bạn!</h3>
+                <p class="text-white/60 text-lg">Lời xác nhận của bạn đã được ghi nhận. Chúng tôi rất mong được gặp bạn trong ngày trọng đại!</p>
             </div>
         </div>
     </section>
 
     <!-- ===== FOOTER ===== -->
-    <footer class="py-16 bg-[#1A0F0A] text-white/60 relative">
-        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#0A0605]/50"></div>
+    <footer class="footer-bg py-20 text-white/60 relative">
         <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
-            <div class="mb-8">
-                <p
-                    class="font-script text-4xl sm:text-5xl text-gold mb-2 bg-gradient-to-r from-gold-light via-white to-gold-light bg-[length:200%_auto] animate-shimmer">
-                    Toàn & Quý</p>
-                <p class="text-xs sm:text-sm tracking-[0.3em] uppercase text-gold/60">12 . 09 . 2026</p>
+            <div class="mb-10">
+                <!-- Animated heart -->
+                <div class="relative inline-block mb-6">
+                    <svg class="animate-heart-beat w-16 h-16 text-rose mx-auto" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span class="absolute -top-2 left-1/2 -translate-x-1/2 animate-sparkle text-gold">✦</span>
+                    <span class="absolute -bottom-2 left-0 animate-sparkle animate-sparkle-delay-2 text-rose">✦</span>
+                    <span class="absolute -bottom-2 right-0 animate-sparkle animate-sparkle-delay-4 text-gold">✦</span>
+                </div>
+
+                <p class="font-script text-5xl sm:text-6xl md:text-7xl mb-4">
+                    <span class="animate-shimmer">Toàn & Quý</span>
+                </p>
+                <p class="text-sm sm:text-base tracking-[0.4em] uppercase text-gold/60">12 . 09 . 2026</p>
             </div>
-            <div class="flex justify-center gap-6 sm:gap-8 mb-8">
-                <a href="#"
-                    class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-white transition-all duration-300 cursor-pointer">
-                    <i class="fab fa-facebook-f"></i>
+
+            <div class="flex justify-center gap-6 mb-10">
+                <a href="#" class="social-btn">
+                    <i class="fab fa-facebook-f text-lg"></i>
                 </a>
-                <a href="#"
-                    class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-white transition-all duration-300 cursor-pointer">
-                    <i class="fab fa-instagram"></i>
+                <a href="#" class="social-btn">
+                    <i class="fab fa-instagram text-lg"></i>
                 </a>
-                <a href="#"
-                    class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-white transition-all duration-300 cursor-pointer">
-                    <i class="fab fa-youtube"></i>
+                <a href="#" class="social-btn">
+                    <i class="fab fa-youtube text-lg"></i>
                 </a>
             </div>
-            <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-gold/40 to-transparent mx-auto mb-6"></div>
-            <p class="text-sm text-white/30">Made with <span class="text-rose">&hearts;</span> by Toàn & Quý &copy; 2026
+
+            <div class="w-32 h-[2px] bg-gradient-to-r from-transparent via-gold/40 to-transparent mx-auto mb-8"></div>
+
+            <p class="text-base text-white/40">
+                Made with <span class="text-rose animate-pulse">&hearts;</span> by Toàn & Quý &copy; 2026
             </p>
         </div>
     </footer>
 
     <!-- ===== BACK TO TOP ===== -->
     <button id="back-to-top"
-        class="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-gold text-white shadow-lg flex items-center justify-center cursor-pointer opacity-0 translate-y-4 transition-all duration-300 z-40 hover:bg-gold-dark"
+        class="back-to-top fixed bottom-8 right-8 z-40 opacity-0 translate-y-4 transition-all duration-500 hover:-translate-y-2"
         title="Lên đầu trang">
-        <i class="fas fa-chevron-up"></i>
+        <i class="fas fa-chevron-up text-[#1A0F0A] text-lg"></i>
     </button>
 
     <!-- ===== LIGHTBOX ===== -->
-    <div id="lightbox" class="fixed inset-0 bg-black/95 z-[100] hidden items-center justify-center p-4">
+    <div id="lightbox" class="lightbox fixed inset-0 z-[100] hidden items-center justify-center p-4">
         <button id="lightbox-close"
-            class="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/30 transition-colors cursor-pointer">
-            <i class="fas fa-times"></i>
+            class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/30 transition-colors cursor-pointer">
+            <i class="fas fa-times text-lg"></i>
         </button>
-        <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl">
+        <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[85vh] object-contain rounded-2xl">
     </div>
 
     <script src="main.js"></script>
